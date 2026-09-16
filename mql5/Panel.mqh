@@ -71,6 +71,8 @@ enum ENUM_P_FIELD
   };
 
 string g_pStatus  = "";
+string g_pRange   = "";        // the live range readout
+color  g_pRangeCol = K_MUT;
 bool   g_pVisible = false;
 long   g_pMagic   = 0;
 
@@ -431,7 +433,8 @@ int PBtnY()    { return P_Y + P_HEAD + 10; }
 int PRowsY()   { return PBtnY() + P_BTN + 12; }
 int PRuleY()   { return PRowsY() + P_FIELDS * P_ROW + 4; }
 int PStatusY() { return PRuleY() + 12; }
-int PFootY()   { return PStatusY() + 18; }
+int PRangeY()  { return PStatusY() + 16; }
+int PFootY()   { return PRangeY() + 18; }
 int PHeight()  { return PFootY() + 20 - P_Y; }
 
 //+------------------------------------------------------------------+
@@ -504,6 +507,11 @@ void PanelDraw()
    else if(pos)                     { line = "position open - settings locked"; linec = K_ACC; }
    PLabel("status", C_LBL, PStatusY(), line, linec, 8, "Consolas");
 
+   //--- the range as it builds, and whether it clears the minimum. Its own
+   //--- line because it has to be readable while the status line is saying
+   //--- something else, and because it is the number that decides the day.
+   PLabel("range", C_LBL, PRangeY(), g_pRange, g_pRangeCol, 8, "Consolas");
+
    PLabel("foot", C_LBL, PFootY(), "EA by Anas B. & Nydhal G.", K_DIM, 8);
    ChartRedraw();
   }
@@ -541,6 +549,15 @@ void PanelSetStatus(const string s)
       return;
    g_pStatus = s;
    PanelDraw();          // one draw path, so nothing can disagree about layout
+  }
+
+void PanelSetRange(const string s, const color c)
+  {
+   if(!g_pVisible || (s == g_pRange && c == g_pRangeCol))
+      return;
+   g_pRange = s;
+   g_pRangeCol = c;
+   PanelDraw();
   }
 
 //+------------------------------------------------------------------+

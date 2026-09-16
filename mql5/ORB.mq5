@@ -304,6 +304,67 @@ void FlushClosedTrade()
    g_openTicket = 0;
   }
 
+
+//+------------------------------------------------------------------+
+//| The range as it stands right now, and whether it clears the       |
+//| minimum, for the panel.                                           |
+//|                                                                   |
+//| Read from CLOSED M1 bars, the same way BuildRange does, so the     |
+//| number on the chart is the number the rule will use. Accumulating  |
+//| it tick by tick would drift from the tester and from itself after  |
+//| a restart.                                                         |
+//+------------------------------------------------------------------+
+string RangeLine(const datetime now, color &col)
+  {
+   col = K_MUT;
+   if(g_sessionStart == 0 || now < g_sessionStart)
+      return "range opens " + TimeToString(g_sessionStart, TIME_MINUTES);
+
+   double hi = 0, lo = 0;
+   bool   done = g_rangeReady;
+   if(done)
+     {
+      hi = g_rangeHigh; lo = g_rangeLow;
+     }
+   else
+     {
+      // one second before the bar we are standing in, so only closed bars count
+      const datetime to = (datetime)(MathMin((long)now, (long)g_rangeEnd) - 1);
+      if(to < g_sessionStart)
+         return "range building, no closed bar yet";
+      MqlRates bars[];
+      const int n = CopyRates(_Symbol, PERIOD_M1, g_sessionStart, to, bars);
+      if(n <= 0)
+         return "range building, no bars";
+      hi = bars[0].high; lo = bars[0].low;
+      for(int i = 1; i < n; i++)
+        {
+         hi = MathMax(hi, bars[i].high);
+         lo = MathMin(lo, bars[i].low);
+        }
+     }
+
+   const double rng = hi - lo;
+   // Once the box is closed the filter divides by its final close, so match it
+   // exactly. While it is still building that variable still holds YESTERDAY's
+   // close -- it is only ever assigned in BuildRange and never reset -- so use
+   // the live price instead of a number from another day.
+   const double px  = done ? g_rangeLastClose : SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   const long   pts = (long)MathRound(rng / _Point);
+   if(InpMinRangePercent <= 0 || px <= 0)
+      return StringFormat("range %s%d pts", done ? "" : "so far ", pts);
+
+   const double pct = 100.0 * rng / px;
+   const bool   ok  = pct >= InpMinRangePercent;
+   col = ok ? K_POS : K_NEG;
+   // While it is still building a small range is not yet a verdict: it can
+   // only grow, so say "needs" rather than "skip" until the box closes.
+   return StringFormat("range %s%d pts  %.3f%%  %s %.2f%%",
+                       done ? "" : "so far ", pts, pct,
+                       ok ? "OK, min" : (done ? "SKIP, under" : "needs"),
+                       InpMinRangePercent);
+  }
+
 //+------------------------------------------------------------------+
 //| One line describing what the EA currently thinks, for the panel. |
 //+------------------------------------------------------------------+
@@ -340,6 +401,8 @@ void OnTick()
 
    FlushClosedTrade();
    PanelSetStatus(StatusLine(now));
+   color rcol;
+   PanelSetRange(RangeLine(now, rcol), rcol);
 
    RefreshSession(now);
    if(g_daySkipped)
@@ -514,10 +577,16 @@ void BuildRange()
      }
 
    g_rangeReady = true;
-   PrintFormat("range %s / %s  (%.0f pts, %d bars)",
+   // The percentage is what the minimum-range filter reads, so log it beside
+   // the points -- a box is narrow or wide relative to price, never in points.
+   // Reached only by a range that passed every filter above -- the ones that
+   // do not each print their own reason and return.
+   PrintFormat("range %s / %s  (%.0f pts, %.3f%% of price, %d bars)",
                DoubleToString(g_rangeHigh, g_digits),
                DoubleToString(g_rangeLow,  g_digits),
-               sizePoints, n);
+               sizePoints,
+               g_rangeLastClose > 0 ? 100.0 * (g_rangeHigh - g_rangeLow) / g_rangeLastClose : 0.0,
+               n);
 
    if(InpEntryMode == ENTRY_STOP_AT_LEVEL)
       PlaceStopOrders();
