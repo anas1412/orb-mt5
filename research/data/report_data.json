@@ -11,7 +11,7 @@
   "pf": 2.4,
   "gain": 74.7,
   "loss": -31.1,
-  "sessions": 144,
+  "sessions": 147,
   "taken": 75
  },
  "streaks": {
@@ -794,6 +794,18 @@
    "ret": -5.1,
    "pf": 0.0,
    "seq": "L-L"
+  },
+  {
+   "start": "2026-09-14",
+   "sessions": 3,
+   "trades": 0,
+   "wins": 0,
+   "wr": null,
+   "ev": null,
+   "total": 0.0,
+   "ret": 0.0,
+   "pf": null,
+   "seq": ""
   }
  ],
  "quarters": [
@@ -829,7 +841,7 @@
   },
   {
    "q": "Q3",
-   "days": 42,
+   "days": 45,
    "trades": 21,
    "wins": 10,
    "losses": 11,
@@ -967,7 +979,7 @@
   },
   {
    "month": "Sep",
-   "days": 7,
+   "days": 10,
    "trades": 4,
    "wins": 0,
    "losses": 4,
@@ -1023,7 +1035,7 @@
    "pass_pct": 100.0,
    "fail_pct": 0.0,
    "trades": 81,
-   "days": 156,
+   "days": 159,
    "money": 25,
    "worst_trade": -0.27,
    "daily_share": 0.0,
@@ -1038,7 +1050,7 @@
    "pass_pct": 100.0,
    "fail_pct": 0.0,
    "trades": 40,
-   "days": 77,
+   "days": 78,
    "money": 50,
    "worst_trade": -0.55,
    "daily_share": 0.0,
@@ -1053,7 +1065,7 @@
    "pass_pct": 100.0,
    "fail_pct": 0.0,
    "trades": 26,
-   "days": 50,
+   "days": 51,
    "money": 75,
    "worst_trade": -0.82,
    "daily_share": 0.0,
@@ -1068,7 +1080,7 @@
    "pass_pct": 100.0,
    "fail_pct": 0.0,
    "trades": 19,
-   "days": 36,
+   "days": 37,
    "money": 100,
    "worst_trade": -1.09,
    "daily_share": 0.0,
@@ -1113,7 +1125,7 @@
    "pass_pct": 99.0,
    "fail_pct": 1.0,
    "trades": 11,
-   "days": 21,
+   "days": 22,
    "money": 175,
    "worst_trade": -1.91,
    "daily_share": 0.0,
@@ -1128,7 +1140,7 @@
    "pass_pct": 98.4,
    "fail_pct": 1.6,
    "trades": 9,
-   "days": 17,
+   "days": 18,
    "money": 200,
    "worst_trade": -2.19,
    "daily_share": 0.0,
@@ -1143,7 +1155,7 @@
    "pass_pct": 97.4,
    "fail_pct": 2.6,
    "trades": 8,
-   "days": 15,
+   "days": 16,
    "money": 225,
    "worst_trade": -2.46,
    "daily_share": 0.0,
@@ -1158,7 +1170,7 @@
    "pass_pct": 96.8,
    "fail_pct": 3.2,
    "trades": 7,
-   "days": 13,
+   "days": 14,
    "money": 250,
    "worst_trade": -2.74,
    "daily_share": 0.0,
@@ -8382,8 +8394,8 @@
  },
  "coverage": {
   "first": "2026-01-02",
-  "last": "2026-09-10",
-  "dates": 179
+  "last": "2026-09-16",
+  "dates": 183
  },
  "ctx": {
   "name": "asia-gold",

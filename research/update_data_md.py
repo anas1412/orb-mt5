@@ -24,9 +24,12 @@ def refresh_data_md():
     import csv, datetime as dt
     bars = os.path.join(HERE, "bars_XAUUSD_2024_2026.csv")
     n_bars = sum(1 for _ in open(bars)) - 1
-    last = None
+    last = None; hours = set()
     with open(bars) as fh:
-        for line in fh: last = line
+        next(fh)
+        for line in fh:
+            last = line
+            hours.add(line[11:13])
     last_day = dt.datetime.strptime(last.split(",")[0], "%Y.%m.%d %H:%M").strftime("%-d %b %Y")
     mb = os.path.getsize(bars) / 1e6
     n_sess = sum(1 for _ in open(os.path.join(HERE, "sessions_2024_2026.csv"))) - 1
@@ -34,7 +37,11 @@ def refresh_data_md():
     allb = list(csv.DictReader(open(os.path.join(HERE, "trades_all_breaks.csv"))))
     n26 = len([r for r in live if r["entry_time"][:4] == "2026"])
     subs = [
-        (r"[\d,]+ one-minute bars, 2 Jan 2024 to [^,]+,", "%s one-minute bars, 2 Jan 2024 to %s," % (format(n_bars, ","), last_day)),
+        # the hour range used to be prose and went stale the moment a dump
+        # widened it -- it said 01 to 18 over a file holding 01 to 23
+        (r"[\d,]+ one-minute bars, 2 Jan 2024 to [^,]+, broker hours \d+ to \d+",
+         "%s one-minute bars, 2 Jan 2024 to %s, broker hours %s to %s"
+         % (format(n_bars, ","), last_day, min(hours), max(hours))),
         (r"\d+ MB, plain CSV", "%.0f MB, plain CSV" % mb),
         (r"One row per Asia session, \d+ of them", "One row per Asia session, %d of them" % n_sess),
         (r"\d+ eligible\nsessions, \d+ trades, [\d.]+% win rate, [+-][\d.]+ R per trade, [+-][\d.]+ R total",

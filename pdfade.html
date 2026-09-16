@@ -11,7 +11,7 @@
 <h1>Fading yesterday's high and low</h1>
 <p class="lede">Price sweeps yesterday's high and low, fails to hold, and an M5 candle closes back inside.
 You take that close and trade against the sweep. XAUUSD, Tuesday to Friday, entries in
-00:00–08:00 UTC, the Asia session, flat by the end of the window. 2026 only — 66 trades on 144 eligible days.</p>
+00:00–08:00 UTC, the Asia session, flat by the end of the window. 2026 only — 66 trades on 146 eligible days.</p>
 <div class="riskbar">
     <label for="riskin">Risk per trade</label>
     <div class="riskin"><input id="riskin" type="number" min="0.25" max="10" step="0.25"
@@ -24,7 +24,7 @@ You take that close and trade against the sweep. XAUUSD, Tuesday to Friday, entr
 <h2><span class="num">01</span>The result</h2>
 <p class="sub">Every trade the rules produced in 2026. Nothing excluded after the fact.</p>
 <div class="kpi">
-<div class="card"><div class="l">Trades</div><div class="v">66</div><div class="t">9.9 a month</div></div>
+<div class="card"><div class="l">Trades</div><div class="v">66</div><div class="t">9.8 a month</div></div>
 <div class="card"><div class="l">Win rate</div><div class="v">44.6%</div><div class="t">29 W · 36 L · 1 scratch</div></div>
 <div class="card"><div class="l">Per trade</div><div class="v pos">+0.160 R</div><div class="t"><span data-pct="0.1602">+0.40</span>% of the account</div></div>
 <div class="card"><div class="l">Total</div><div class="v pos">+10.6 R</div><div class="t"><span data-pct="10.5742">+26.4</span>% at 2.5% risk</div></div>
@@ -96,7 +96,7 @@ price is there. Those are neither wins by design nor failures — they are the r
 <section id="limits">
 <h2><span class="num">06</span>What this does not show</h2>
 <ul>
-<li><b>2026 only.</b> 66 trades on 144 eligible days. There is no out-of-sample test behind these numbers.</li>
+<li><b>2026 only.</b> 66 trades on 146 eligible days. There is no out-of-sample test behind these numbers.</li>
 <li><b>Bar replay, not the Strategy Tester.</b> Entries and exits are walked over M1 bars with a fixed
 0.5-point spread and commission taken off the R. A short's stop is checked against the ask.</li>
 <li><b>Intrabar order is unknown.</b> An M1 bar does not say whether its high or low came first,
